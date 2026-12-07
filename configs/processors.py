@@ -8,17 +8,19 @@ from m5.objects.FuncUnitConfig import *
 class ArmA9O3(ArmO3CPU):
     def __init__(self):
         super().__init__()
-        self.fetchWidth = 8
-        self.decodeWidth = 8
-        self.renameWidth = 8
-        self.dispatchWidth = 8
+        self.fetchWidth = 2
+        self.decodeWidth = 2
+        self.renameWidth = 2
+        self.dispatchWidth = 2
         self.issueWidth = 2
-        self.wbWidth = 8
-        self.commitWidth = 8
+        self.wbWidth = 2
+        self.commitWidth = 2
 
         self.numROBEntries = 40
         self.numPhysIntRegs = 62
         self.numPhysFloatRegs = 256
+
+        
 
 class ArmA9Core(BaseCPUCore):
     def __init__(self):
@@ -26,9 +28,12 @@ class ArmA9Core(BaseCPUCore):
         super().__init__(core, ISA.ARM)
 
 class ArmA9Processor(BaseCPUProcessor):
-    def __init__(self):
-        core_list = [ArmA9Core()]
+    def __init__(self, num_cores: int):
+        
         super().__init__(
             clk_freq="800MHz",
-            cores = core_list
+            cores = [
+                ArmA9Core()
+                for i in range(num_cores)
+            ]
         )

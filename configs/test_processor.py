@@ -3,6 +3,9 @@ from gem5.components.boards.simple_board import SimpleBoard
 from gem5.components.boards.arm_board import ArmBoard
 from gem5.components.cachehierarchies.classic.private_l1_shared_l2_cache_hierarchy import PrivateL1SharedL2CacheHierarchy
 from gem5.components.memory.single_channel import SingleChannelDDR4_2400
+from gem5.components.memory.dram_interfaces.lpddr2 import LPDDR2_S4_1066_1x32
+from gem5.components.memory.memory import ChanneledMemory
+
 from gem5.components.processors.cpu_types import CPUTypes
 
 from gem5.components.processors.simple_processor import SimpleProcessor
@@ -15,17 +18,32 @@ from gem5.simulate.simulator import Simulator
 from gem5.simulate.exit_event import ExitEvent
 
 
-"""
-A simple gem5 configuration script that uses custom out-of-order CPUs, 
-BigProcessor and LittleProcessor, defined in my_processors.py.
+import argparse
 
-This script runs an x86 matrix multiply workload to its completion.
-"""
+import m5
+from m5.objects import (
+    ArmDefaultRelease,
+    VExpress_GEM5_V1,
+)
 
 from processors import ArmA9Processor
 
+parser = argparse.ArgumentParser(
+    prog="gem5 Design Space Explorer",
+    description="Python file designed to allow parallel benchmarking of multiple NPB benchmarks accross different ARM processor configurations"
+)
 
-processor = ArmA9Processor()
+parser.add_argument('-w','--workload', required=True)
+parser.add_argument('-c','--core_count', type=int)
+args = parser.parse_args()
+
+if hasattr(args, 'core_count'):
+    print(f"Running A9 processor with core count of {args.core_count}")
+    processor = ArmA9Processor(num_cores=args.core_count)
+else:
+    print(f"core_count not specified, running A9 processor with 1 core")
+
+
 
 cache = PrivateL1SharedL2CacheHierarchy(
     l1d_size = "32KiB",
@@ -36,9 +54,9 @@ cache = PrivateL1SharedL2CacheHierarchy(
     l2_assoc = 8
 )
 
-memory = SingleChannelDDR4_2400(
-    size = "3GiB"
-)
+memory = ChanneledMemory(LPDDR2_S4_1066_1x32, 2, 1024, "512MiB")
+
+processor = ArmA9Processor(num_cores=2)
 
 
 board = SimpleBoard(
@@ -51,7 +69,10 @@ board = SimpleBoard(
 print("Setting workload...")
 
 #board.set_workload(obtain_resource("arm-ubuntu-24.04-npb-sp-s", resource_version="2.0.0"))
-board.set_se_binary_workload(obtain_resource(resource_id="arm-npb-cg-size-s"))
+#board.set_se_binary_workload(obtain_resource(resource_id="arm-npb-is-size-s"))
+
+board.set_se_binary_workload(obtain_resource(resource_id=args.workload))
+
 
 def exit_event_handler():
     print('first exit event: Kernel booted')
@@ -74,3 +95,5 @@ simulator = Simulator(
 print("Running simulator...")
 
 simulator.run()
+
+print("Simulation Complete.")
