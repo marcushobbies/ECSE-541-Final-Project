@@ -3,7 +3,7 @@ gem5_path="/home/marcus/Research/ECSE-541-Project/gem5/build/ALL/"
 
 benchmarks=("arm-npb-cg-size-s" "arm-npb-ft-size-s" "arm-npb-is-size-s" "arm-npb-lu-size-s" "arm-npb-bt-size-s")
 
-num_cores=2
+num_cores=1
 
 for binary in ${benchmarks[@]}
 do
@@ -13,4 +13,4 @@ do
 done
 
 wait
-echo "All benchmarks complete"
+echo "All benchmarks complete" #DO NOT EXIT THE BENCHMARKING SUITE UNTIL THIS LINE PRINTS

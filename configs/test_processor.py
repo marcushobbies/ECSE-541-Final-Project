@@ -17,7 +17,6 @@ from gem5.resources.resource import BinaryResource, WorkloadResource, obtain_res
 from gem5.simulate.simulator import Simulator
 from gem5.simulate.exit_event import ExitEvent
 
-
 import argparse
 
 import m5
@@ -73,17 +72,12 @@ print("Setting workload...")
 
 board.set_se_binary_workload(obtain_resource(resource_id=args.workload))
 
-
 def exit_event_handler():
-    print('first exit event: Kernel booted')
-    yield False
-    print('second exit event: In after boot')
-    yield False
-    print('third exit event: After run script')
+    print('first exit event: Kernel booted') #This will run after a binary is complete
     yield True
 
-print("Setup simulator...")
 
+print("Setup simulator...")
 
 simulator = Simulator(
     board=board,
