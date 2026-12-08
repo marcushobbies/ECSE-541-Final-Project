@@ -33,7 +33,17 @@ parser = argparse.ArgumentParser(
 )
 
 parser.add_argument('-w','--workload', required=True)
-parser.add_argument('-c','--core_count', type=int)
+parser.add_argument('-c','--core_count', type=int, required=True)
+
+parser.add_argument(
+    "--cpu_type",
+    type=str,
+    required=True,
+    help="Out of Order or InOrder CPU",
+    choices=["O3", "InOrder"],
+)
+
+
 args = parser.parse_args()
 
 if hasattr(args, 'core_count'):
@@ -55,7 +65,12 @@ cache = PrivateL1SharedL2CacheHierarchy(
 
 memory = ChanneledMemory(LPDDR2_S4_1066_1x32, 2, 1024, "512MiB")
 
-processor = ArmA9Processor(num_cores=2)
+if args.cpu_type == "O3":
+    processor = ArmA9Processor(num_cores=args.core_count)
+else:
+    processor = ArmA9Processor(num_cores=args.core_count)
+
+
 
 
 board = SimpleBoard(
@@ -90,4 +105,4 @@ print("Running simulator...")
 
 simulator.run()
 
-print("Simulation Complete.")
+print(f"Simulation of benchmark \"{args.workload}\" Complete.")
