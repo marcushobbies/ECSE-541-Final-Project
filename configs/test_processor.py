@@ -25,7 +25,7 @@ from m5.objects import (
     VExpress_GEM5_V1,
 )
 
-from processors import ArmA9Processor
+from processors import ArmA9Processor, ArmMinorProcessor
 
 parser = argparse.ArgumentParser(
     prog="gem5 Design Space Explorer",
@@ -46,11 +46,7 @@ parser.add_argument(
 
 args = parser.parse_args()
 
-if hasattr(args, 'core_count'):
-    print(f"Running A9 processor with core count of {args.core_count}")
-    processor = ArmA9Processor(num_cores=args.core_count)
-else:
-    print(f"core_count not specified, running A9 processor with 1 core")
+
 
 
 
@@ -68,7 +64,7 @@ memory = ChanneledMemory(LPDDR2_S4_1066_1x32, 2, 1024, "512MiB")
 if args.cpu_type == "O3":
     processor = ArmA9Processor(num_cores=args.core_count)
 else:
-    processor = ArmA9Processor(num_cores=args.core_count)
+    processor = ArmMinorProcessor(num_cores=args.core_count)
 
 
 
