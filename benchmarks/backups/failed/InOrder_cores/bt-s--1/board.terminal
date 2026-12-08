@@ -1,0 +1,366 @@
+[    0.000000] Booting Linux on physical CPU 0x0000000000 [0x410fd070]
+[    0.000000] Linux version 6.8.12 (root@buildkitsandbox) (gcc (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP PREEMPT Tue Feb  4 22:53:46 UTC 2025 ()
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] Machine model: V2P-CA15
+[    0.000000] Memory limited to 2048MB
+[    0.000000] efi: UEFI not found.
+[    0.000000] NUMA: No NUMA configuration found
+[    0.000000] NUMA: Faking a node at [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000] NUMA: NODE_DATA [mem 0xffbf25c0-0xffbf4fff]
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x00000000ffffffff]
+[    0.000000] cma: Reserved 32 MiB at 0x00000000fba00000 on node -1
+[    0.000000] percpu: Embedded 22 pages/cpu s51368 r8192 d30552 u90112
+[    0.000000] Detected PIPT I-cache on CPU0
+[    0.000000] CPU features: detected: Address authentication (architected QARMA5 algorithm)
+[    0.000000] CPU features: detected: HCRX_EL2 register
+[    0.000000] CPU features: detected: Spectre-v2
+[    0.000000] CPU features: detected: Spectre-v3a
+[    0.000000] CPU features: detected: Spectre-v4
+[    0.000000] CPU features: detected: Spectre-BHB
+[    0.000000] CPU features: detected: ARM erratum 834220
+[    0.000000] CPU features: detected: ARM erratum 832075
+[    0.000000] CPU features: detected: ARM errata 1165522, 1319367, or 1530923
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: console=ttyAMA0 lpj=19988480 norandmaps root=/dev/vda2 disk_device=/dev/vda rw mem=2147483648
+[    0.000000] Unknown kernel command line parameters "disk_device=/dev/vda", will be passed to user space.
+[    0.000000] Dentry cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.000000] Fallback order for Node 0: 0 
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 516096
+[    0.000000] Policy zone: DMA
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 2MB
+[    0.000000] software IO TLB: area num 1.
+[    0.000000] software IO TLB: mapped [mem 0x00000000fb600000-0x00000000fb800000] (2MB)
+[    0.000000] Memory: 1978772K/2097152K available (16832K kernel code, 4702K rwdata, 11208K rodata, 9856K init, 608K bss, 85612K reserved, 32768K cma-reserved)
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU event tracing is enabled.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=256 to nr_cpu_ids=1.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] GICv3: GIC: Using split EOI/Deactivate mode
+[    0.000000] GICv3: 988 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] GICv3: GICv3 features: 16 PPIs, RSS, DirectLPI
+[    0.000000] GICv3: CPU0: found redistributor 0 region 0:0x000000002f100000
+[    0.000000] ITS: No ITS available, not enabling LPIs
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 and mmio timer(s) running at 25.16MHz (phys/virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x5cdd39714, max_idle_ns: 440795202620 ns
+[    0.000000] sched_clock: 56 bits at 25MHz, resolution 39ns, wraps every 4398046511084ns
+[    0.000159] Console: colour dummy device 80x25
+[    0.000204] Calibrating delay loop (skipped) preset value.. 9994.24 BogoMIPS (lpj=19988480)
+[    0.000212] pid_max: default: 32768 minimum: 301
+[    0.000250] LSM: initializing lsm=capability,integrity
+[    0.000305] Mount-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.000315] Mountpoint-cache hash table entries: 4096 (order: 3, 32768 bytes, linear)
+[    0.001270] RCU Tasks: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1.
+[    0.001346] RCU Tasks Trace: Setting shift to 0 and lim to 1 rcu_task_cb_adjust=1.
+[    0.001464] rcu: Hierarchical SRCU implementation.
+[    0.001466] rcu: 	Max phase no-delay instances is 1000.
+[    0.001826] EFI services will not be available.
+[    0.001883] smp: Bringing up secondary CPUs ...
+[    0.001897] smp: Brought up 1 node, 1 CPU
+[    0.001901] SMP: Total of 1 processors activated.
+[    0.001904] CPU: All CPU(s) started at EL2
+[    0.001916] CPU features: detected: 32-bit EL0 Support
+[    0.001918] CPU features: detected: 32-bit EL1 Support
+[    0.001922] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.001925] CPU features: detected: CRC32 instructions
+[    0.001928] CPU features: detected: Enhanced Virtualization Traps
+[    0.001932] CPU features: detected: Generic authentication (architected QARMA5 algorithm)
+[    0.001935] CPU features: detected: LSE atomic instructions
+[    0.001938] CPU features: detected: Privileged Access Never
+[    0.001941] CPU features: detected: TLB range maintenance instructions
+[    0.001944] CPU features: detected: Scalable Matrix Extension
+[    0.001946] CPU features: detected: SME2
+[    0.001949] CPU features: detected: Scalable Vector Extension
+[    0.001970] alternatives: applying system-wide alternatives
+[    0.004160] SVE: maximum available vector length 16 bytes per vector
+[    0.004172] SVE: default vector length 16 bytes per vector
+[    0.004184] SME: minimum available vector length 16 bytes per vector
+[    0.004186] SME: maximum available vector length 16 bytes per vector
+[    0.004189] SME: default vector length 16 bytes per vector
+[    0.004759] devtmpfs: initialized
+[    0.006267] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.006283] futex hash table entries: 256 (order: 2, 16384 bytes, linear)
+[    0.006713] pinctrl core: initialized pinctrl subsystem
+[    0.007351] DMI not present or invalid.
+[    0.007895] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.008599] DMA: preallocated 256 KiB GFP_KERNEL pool for atomic allocations
+[    0.008718] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.008855] DMA: preallocated 256 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.008880] audit: initializing netlink subsys (disabled)
+[    0.009463] thermal_sys: Registered thermal governor 'step_wise'
+[    0.009468] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.009500] audit: type=2000 audit(0.008:1): state=initialized audit_enabled=0 res=1
+[    0.009517] cpuidle: using governor menu
+[    0.009647] hw-breakpoint: found 16 breakpoint and 16 watchpoint registers.
+[    0.009670] ASID allocator initialised with 256 entries
+[    0.010701] Serial: AMBA PL011 UART driver
+[    0.011974] OF: /watchdog@2a490000: could not find phandle 14
+[    0.012827] OF: /kmi@1c060000: could not find phandle 14
+[    0.012884] OF: /kmi@1c070000: could not find phandle 14
+[    0.012912] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.012948] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.012963] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.012982] OF: /rtc@1c170000: could not find phandle 14
+[    0.013016] OF: /rtc@1c170000: could not find phandle 14
+[    0.013030] OF: /rtc@1c170000: could not find phandle 14
+[    0.013616] Modules: 21904 pages in range for non-PLT usage
+[    0.013621] Modules: 513424 pages in range for PLT usage
+[    0.014060] HugeTLB: registered 1.00 GiB page size, pre-allocated 0 pages
+[    0.014067] HugeTLB: 0 KiB vmemmap can be freed for a 1.00 GiB page
+[    0.014070] HugeTLB: registered 32.0 MiB page size, pre-allocated 0 pages
+[    0.014073] HugeTLB: 0 KiB vmemmap can be freed for a 32.0 MiB page
+[    0.014076] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages
+[    0.014078] HugeTLB: 0 KiB vmemmap can be freed for a 2.00 MiB page
+[    0.014081] HugeTLB: registered 64.0 KiB page size, pre-allocated 0 pages
+[    0.014083] HugeTLB: 0 KiB vmemmap can be freed for a 64.0 KiB page
+[    0.014913] ACPI: Interpreter disabled.
+[    0.015669] iommu: Default domain type: Translated
+[    0.015674] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.015830] SCSI subsystem initialized
+[    0.015938] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.015950] OF: /rtc@1c170000: could not find phandle 14
+[    0.016057] usbcore: registered new interface driver usbfs
+[    0.016073] usbcore: registered new interface driver hub
+[    0.016091] usbcore: registered new device driver usb
+[    0.016353] pps_core: LinuxPPS API ver. 1 registered
+[    0.016357] pps_core: Software ver. 5.3.6 - Copyright 2005-2007 Rodolfo Giometti <giometti@linux.it>
+[    0.016364] PTP clock support registered
+[    0.016452] EDAC MC: Ver: 3.0.0
+[    0.016664] scmi_core: SCMI protocol bus registered
+[    0.017019] FPGA manager framework
+[    0.017071] Advanced Linux Sound Architecture Driver Initialized.
+[    0.017598] vgaarb: loaded
+[    0.017847] clocksource: Switched to clocksource arch_sys_counter
+[    0.017969] VFS: Disk quotas dquot_6.6.0
+[    0.017986] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.018077] pnp: PnP ACPI: disabled
+[    0.021769] NET: Registered PF_INET protocol family
+[    0.021917] IP idents hash table entries: 32768 (order: 6, 262144 bytes, linear)
+[    0.022956] tcp_listen_portaddr_hash hash table entries: 1024 (order: 2, 16384 bytes, linear)
+[    0.022971] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.022978] TCP established hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.023056] TCP bind hash table entries: 16384 (order: 7, 524288 bytes, linear)
+[    0.023217] TCP: Hash tables configured (established 16384 bind 16384)
+[    0.023300] UDP hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    0.023333] UDP-Lite hash table entries: 1024 (order: 3, 32768 bytes, linear)
+[    0.023427] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.023737] RPC: Registered named UNIX socket transport module.
+[    0.023742] RPC: Registered udp transport module.
+[    0.023744] RPC: Registered tcp transport module.
+[    0.023747] RPC: Registered tcp-with-tls transport module.
+[    0.023749] RPC: Registered tcp NFSv4.1 backchannel transport module.
+[    0.023756] PCI: CLS 0 bytes, default 64
+[    0.024008] kvm [1]: Guests without required CPU erratum workarounds can deadlock system!
+[    0.024008] Only trusted guests should be used on this system.
+[    0.024014] kvm [1]: IPA Size Limit: 40 bits
+[    0.025332] kvm [1]: GICv3: no GICV resource entry
+[    0.025337] kvm [1]: disabling GICv2 emulation
+[    0.025347] kvm [1]: GIC system register CPU interface enabled
+[    0.025364] kvm [1]: vgic interrupt IRQ9
+[    0.025377] kvm [1]: Hyp mode initialized successfully
+[    0.026035] Initialise system trusted keyrings
+[    0.026178] workingset: timestamp_bits=42 max_order=19 bucket_order=0
+[    0.026333] squashfs: version 4.0 (2009/01/31) Phillip Lougher
+[    0.026459] NFS: Registering the id_resolver key type
+[    0.026471] Key type id_resolver registered
+[    0.026474] Key type id_legacy registered
+[    0.026485] nfs4filelayout_init: NFSv4 File Layout Driver Registering...
+[    0.026489] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...
+[    0.026595] 9p: Installing v9fs 9p2000 file system support
+[    0.063292] Key type asymmetric registered
+[    0.063296] Asymmetric key parser 'x509' registered
+[    0.063324] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)
+[    0.063328] io scheduler mq-deadline registered
+[    0.063331] io scheduler kyber registered
+[    0.063349] io scheduler bfq registered
+[    0.065743] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.065760] OF: /rtc@1c170000: could not find phandle 14
+[    0.066385] pci-host-generic 40000000.pci: host bridge /pci ranges:
+[    0.066395] pci-host-generic 40000000.pci:   No bus range found for /pci, using [bus 00-ff]
+[    0.066412] pci-host-generic 40000000.pci:       IO 0x0050000000..0x005000ffff -> 0x0000000000
+[    0.066422] pci-host-generic 40000000.pci:      MEM 0x4000000000..0x403fffffff -> 0x0000000000
+[    0.066458] pci-host-generic 40000000.pci: ECAM at [mem 0x40000000-0x4fffffff] for [bus 00-ff]
+[    0.066545] pci-host-generic 40000000.pci: PCI host bridge to bus 0000:00
+[    0.066550] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.066555] pci_bus 0000:00: root bus resource [io  0x0000-0xffff]
+[    0.066560] pci_bus 0000:00: root bus resource [mem 0x4000000000-0x403fffffff] (bus address [0x00000000-0x3fffffff])
+[    0.066586] pci 0000:00:01.0: [1af4:1000] type 00 class 0xff0000 conventional PCI endpoint
+[    0.066597] pci 0000:00:01.0: BAR 0 [io  0x0000-0x001f]
+[    0.066609] pci 0000:00:01.0: ROM [mem 0x4000000000-0x40000007ff pref]
+[    0.066841] pci 0000:00:01.0: ROM [mem 0x4000000000-0x40000007ff pref]: assigned
+[    0.066848] pci 0000:00:01.0: BAR 0 [io  0x1000-0x101f]: assigned
+[    0.067464] EINJ: ACPI disabled.
+[    0.072279] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.072297] OF: /rtc@1c170000: could not find phandle 14
+[    0.074061] virtio-pci 0000:00:01.0: enabling device (0000 -> 0001)
+[    0.074074] virtio-pci 0000:00:01.0: virtio_pci: leaving for legacy driver
+[    0.076575] Serial: 8250/16550 driver, 4 ports, IRQ sharing enabled
+[    0.078262] msm_serial: driver initialized
+[    0.078372] SuperH (H)SCI(F) driver initialized
+[    0.078413] STM32 USART driver initialized
+[    0.081419] loop: module loaded
+[    0.081471] virtio_blk virtio0: 1/0/0 default/read/poll queues
+[    0.081570] virtio_blk virtio0: [vda] 9420800 512-byte logical blocks (4.82 GB/4.49 GiB)
+[    0.082299]  vda: vda1 vda2
+[    0.083028] basic-mmio-gpio: Failed to locate of_node [id: -2]
+[    0.083288] basic-mmio-gpio: Failed to locate of_node [id: -2]
+[    0.083481] basic-mmio-gpio: Failed to locate of_node [id: -2]
+[    0.162134] megasas: 07.727.03.00-rc1
+[    0.165078] tun: Universal TUN/TAP device driver, 1.6
+[    0.165521] thunder_xcv, ver 1.0
+[    0.165538] thunder_bgx, ver 1.0
+[    0.165554] nicpf, ver 1.0
+[    0.166103] hns3: Hisilicon Ethernet Network Driver for Hip08 Family - version
+[    0.166107] hns3: Copyright (c) 2017 Huawei Corporation.
+[    0.166133] hclge is initializing
+[    0.166156] e1000: Intel(R) PRO/1000 Network Driver
+[    0.166159] e1000: Copyright (c) 1999-2006 Intel Corporation.
+[    0.166174] e1000e: Intel(R) PRO/1000 Network Driver
+[    0.166176] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.
+[    0.166190] igb: Intel(R) Gigabit Ethernet Network Driver
+[    0.166193] igb: Copyright (c) 2007-2014 Intel Corporation.
+[    0.166207] igbvf: Intel(R) Gigabit Virtual Function Network Driver
+[    0.166210] igbvf: Copyright (c) 2009 - 2012 Intel Corporation.
+[    0.166345] sky2: driver version 1.30
+[    0.166946] VFIO - User Level meta-driver version: 0.3
+[    0.168132] usbcore: registered new interface driver usb-storage
+[    0.168881] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.168890] OF: /rtc@1c170000: could not find phandle 14
+[    0.169353] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.169363] OF: /rtc@1c170000: could not find phandle 14
+[    0.169626] i2c_dev: i2c /dev entries driver
+[    0.171319] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.171331] OF: /rtc@1c170000: could not find phandle 14
+[    0.172857] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.172875] OF: /rtc@1c170000: could not find phandle 14
+[    0.172887] sdhci: Secure Digital Host Controller Interface driver
+[    0.172890] sdhci: Copyright(c) Pierre Ossman
+[    0.173192] Synopsys Designware Multimedia Card Interface Driver
+[    0.173596] sdhci-pltfm: SDHCI platform and OF driver helper
+[    0.174507] ledtrig-cpu: registered to indicate activity on CPUs
+[    0.175334] usbcore: registered new interface driver usbhid
+[    0.175339] usbhid: USB HID core driver
+[    0.175641] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.175652] OF: /rtc@1c170000: could not find phandle 14
+[    0.175676] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.175684] OF: /rtc@1c170000: could not find phandle 14
+[    0.178894] NET: Registered PF_PACKET protocol family
+[    0.178954] 9pnet: Installing 9P2000 support
+[    0.178988] Key type dns_resolver registered
+[    0.184223] registered taskstats version 1
+[    0.184267] Loading compiled-in X.509 certificates
+[    0.188793] 1c090000.uart: ttyAMA0 at MMIO 0x1c090000 (irq = 20, base_baud = 0) is a PL011 rev3
+[    0.188839] printk: legacy console [ttyAMA0] enabled
+[    0.198402] 1c0a0000.uart: ttyAMA1 at MMIO 0x1c0a0000 (irq = 21, base_baud = 0) is a PL011 rev3
+[    0.198780] 1c0b0000.uart: ttyAMA2 at MMIO 0x1c0b0000 (irq = 22, base_baud = 0) is a PL011 rev3
+[    0.199135] 1c0c0000.uart: ttyAMA3 at MMIO 0x1c0c0000 (irq = 23, base_baud = 0) is a PL011 rev3
+[    0.199341] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.199384] OF: /rtc@1c170000: could not find phandle 14
+[    0.199447] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.199489] OF: /rtc@1c170000: could not find phandle 14
+[    0.199717] OF: /watchdog@1c0f0000: could not find phandle 15
+[    0.199760] OF: /rtc@1c170000: could not find phandle 14
+[    0.199803] clk: Disabling unused clocks
+[    0.199837] ALSA device list:
+[    0.199859]   No soundcards found.
+[    0.201238] EXT4-fs (vda2): mounted filesystem 7314a81c-8baf-499f-8e67-cec35519fec4 r/w with ordered data mode. Quota mode: none.
+[    0.201349] VFS: Mounted root (ext4 filesystem) on device 254:2.
+[    0.201793] devtmpfs: mounted
+[    0.204320] Freeing unused kernel memory: 9856K
+[    0.204414] Run /sbin/init as init process
+[    0.240519] gem5_bridge: loading out-of-tree module taints kernel.
+[    0.240847] gem5_bridge_init: SUCCESS!
+Kernel booted, In gem5 init...
+[    0.246307] gem5_bridge_open: SUCCESS!
+[    0.246365] gem5_bridge_mmap: SUCCESS!
+[    0.246627] gem5_bridge_release: SUCCESS!
+Starting systemd...
+[    0.263030] systemd[1]: System time before build time, advancing clock.
+[    0.272912] NET: Registered PF_INET6 protocol family
+[    0.273558] Segment Routing with IPv6
+[    0.273612] In-situ OAM (IOAM) with IPv6
+[    0.283649] systemd[1]: systemd 255.4-1ubuntu8 running in system mode (+PAM +AUDIT +SELINUX +APPARMOR +IMA +SMACK +SECCOMP +GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN +IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 -PWQUALITY +P11KIT +QRENCODE +TPM2 +BZIP2 +LZ4 +XZ +ZLIB +ZSTD -BPF_FRAMEWORK -XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified)
+[    0.283843] systemd[1]: Detected architecture arm64.
+
+Welcome to [1mUbuntu 24.04 LTS[0m!
+
+[    0.285023] systemd[1]: Hostname set to <gem5>.
+[    0.575601] systemd[1]: Configuration file /run/systemd/system/netplan-ovs-cleanup.service is marked world-inaccessible. This has no effect as configuration data is accessible via APIs without restrictions. Proceeding anyway.
+[    0.763169] systemd[1]: Queued start job for default target multi-user.target.
+[    0.780405] systemd[1]: Created slice system-modprobe.slice - Slice /system/modprobe.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-modprobe.slice[0m - Slice /system/modprobe.
+[    0.782046] systemd[1]: Created slice system-serial\x2dgetty.slice - Slice /system/serial-getty.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-serial\x2dget…slice[0m - Slice /system/serial-getty.
+[    0.783489] systemd[1]: Created slice system-systemd\x2dfsck.slice - Slice /system/systemd-fsck.
+[[0;32m  OK  [0m] Created slice [0;1;39msystem-systemd\x2dfs…slice[0m - Slice /system/systemd-fsck.
+[    0.784565] systemd[1]: Created slice user.slice - User and Session Slice.
+[[0;32m  OK  [0m] Created slice [0;1;39muser.slice[0m - User and Session Slice.
+[    0.785024] systemd[1]: Started systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-conso…[0mequests to Console Directory Watch.
+[    0.785415] systemd[1]: Started systemd-ask-password-wall.path - Forward Password Requests to Wall Directory Watch.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-ask-password-wall.…[0md Requests to Wall Directory Watch.
+[    0.785805] systemd[1]: proc-sys-fs-binfmt_misc.automount - Arbitrary Executable File Formats File System Automount Point was skipped because of an unmet condition check (ConditionPathExists=/proc/sys/fs/binfmt_misc).
+[    0.786006] systemd[1]: Expecting device dev-disk-by\x2duuid-F35D\x2d9441.device - /dev/disk/by-uuid/F35D-9441...
+         Expecting device [0;1;39mdev-disk-by\x2duu…ce[0m - /dev/disk/by-uuid/F35D-9441...
+[    0.786252] systemd[1]: Expecting device dev-ttyAMA0.device - /dev/ttyAMA0...
+         Expecting device [0;1;39mdev-ttyAMA0.device[0m - /dev/ttyAMA0...
+[    0.786457] systemd[1]: Reached target cryptsetup.target - Local Encrypted Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mcryptsetup.target[0m - Local Encrypted Volumes.
+[    0.786685] systemd[1]: Reached target integritysetup.target - Local Integrity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mintegritysetup.targ…[0m Local Integrity Protected Volumes.
+[    0.786988] systemd[1]: Reached target slices.target - Slice Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mslices.target[0m - Slice Units.
+[    0.787215] systemd[1]: Reached target swap.target - Swaps.
+[[0;32m  OK  [0m] Reached target [0;1;39mswap.target[0m - Swaps.
+[    0.787424] systemd[1]: Reached target veritysetup.target - Local Verity Protected Volumes.
+[[0;32m  OK  [0m] Reached target [0;1;39mveritysetup.target[0m - Local Verity Protected Volumes.
+[    0.787922] systemd[1]: Listening on dm-event.socket - Device-mapper event daemon FIFOs.
+[[0;32m  OK  [0m] Listening on [0;1;39mdm-event.socket[0m - Device-mapper event daemon FIFOs.
+[    0.788547] systemd[1]: Listening on lvm2-lvmpolld.socket - LVM2 poll daemon socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mlvm2-lvmpolld.socket[0m - LVM2 poll daemon socket.
+[    0.789183] systemd[1]: Listening on systemd-fsckd.socket - fsck to fsckd communication Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-fsckd.socket[0m …fsck to fsckd communication Socket.
+[    0.789670] systemd[1]: Listening on systemd-initctl.socket - initctl Compatibility Named Pipe.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-initctl.socke…[0m- initctl Compatibility Named Pipe.
+[    0.790398] systemd[1]: Listening on systemd-journald-dev-log.socket - Journal Socket (/dev/log).
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald-dev-…socket[0m - Journal Socket (/dev/log).
+[    0.791082] systemd[1]: Listening on systemd-journald.socket - Journal Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-journald.socket[0m - Journal Socket.
+[    0.791824] systemd[1]: Listening on systemd-networkd.socket - Network Service Netlink Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-networkd.socket[0m - Network Service Netlink Socket.
+[    0.792152] systemd[1]: systemd-pcrextend.socket - TPM2 PCR Extension (Varlink) was skipped because of an unmet condition check (ConditionSecurity=measured-uki).
+[    0.792738] systemd[1]: Listening on systemd-udevd-control.socket - udev Control Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-control.socket[0m - udev Control Socket.
+[    0.793327] systemd[1]: Listening on systemd-udevd-kernel.socket - udev Kernel Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-udevd-kernel.socket[0m - udev Kernel Socket.
+[    0.810104] systemd[1]: Mounting dev-hugepages.mount - Huge Pages File System...
+         Mounting [0;1;39mdev-hugepages.mount[0m - Huge Pages File System...
+[    0.815981] systemd[1]: Mounting dev-mqueue.mount - POSIX Message Queue File System...
+         Mounting [0;1;39mdev-mqueue.mount[0m - POSIX Message Queue File System...
+[    0.822717] systemd[1]: Mounting sys-kernel-debug.mount - Kernel Debug File System...
+         Mounting [0;1;39msys-kernel-debug.mount[0m - Kernel Debug File System...
+[    0.823213] systemd[1]: sys-kernel-tracing.mount - Kernel Trace File System was skipped because of an unmet condition check (ConditionPathExists=/sys/kernel/tracing).
+[    0.842434] systemd[1]: Starting keyboard-setup.service - Set the console keyboard layout...
+         Starting [0;1;39mkeyboard-setup.service[0m - Set the console keyboard layout...
+[    0.862339] systemd[1]: Starting kmod-static-nodes.service - Create List of Static Device Nodes...
+         Starting [0;1;39mkmod-static-nodes.service[0m…eate List of Static Device Nodes...
+[    0.894620] systemd[1]: Starting modprobe@configfs.service - Load Kernel Module configfs...
+         Starting [0;1;39mmodprobe@configfs.service[0m - Load Kernel Module configfs...
+[    0.907435] systemd[1]: Starting modprobe@dm_mod.service - Load Kernel Module dm_mod...
+         Starting [0;1;39mmodprobe@dm_mod.service[0m - Load Kernel Module dm_mod...
