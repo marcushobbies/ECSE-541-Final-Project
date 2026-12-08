@@ -81,7 +81,7 @@ else:
 
 
 board = SimpleBoard(
-    clk_freq="800MHz",
+    clk_freq="2GHz",
     processor = processor,
     cache_hierarchy = cache,
     memory = memory
