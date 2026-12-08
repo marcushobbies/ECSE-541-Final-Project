@@ -29,8 +29,8 @@ class ArmA9Core(BaseCPUCore):
 
 class ArmA9Processor(BaseCPUProcessor):
     def __init__(self, num_cores: int):
-        
         super().__init__(
+            clk_freq="2GHz",
             cores = [
                 ArmA9Core()
                 for i in range(num_cores)
@@ -56,6 +56,7 @@ class ArmMinorCore(BaseCPUCore):
 class ArmMinorProcessor(BaseCPUProcessor):
     def __init__(self, num_cores: int):
         super().__init__(
+            clk_freq="2GHz",
             cores=[
                 ArmMinorCore()
                 for _ in range(num_cores)
