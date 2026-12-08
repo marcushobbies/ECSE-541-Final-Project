@@ -44,13 +44,27 @@ parser.add_argument(
     choices=["O3", "InOrder"],
 )
 
+parser.add_argument(
+    '--l1size',
+    type=str,
+    required=True,
+    choices=["16KiB","32KiB","64KiB"]
+)
+
+parser.add_argument(
+    '--l2size',
+    type=str,
+    required=True,
+    choices=["128KiB","256KiB","512KiB","1MiB"]
+)
+
 
 args = parser.parse_args()
 
 cache = PrivateL1SharedL2CacheHierarchy(
-    l1d_size = "32KiB",
-    l1i_size = "32KiB",
-    l2_size = "512KiB",
+    l1d_size = args.l1size,
+    l1i_size = args.l1size,
+    l2_size = args.l2size,
     l1d_assoc = 4,
     l1i_assoc = 4,
     l2_assoc = 8
