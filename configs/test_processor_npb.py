@@ -45,11 +45,6 @@ from gem5.components.processors.cpu_types import CPUTypes
 from gem5.components.processors.simple_processor import SimpleProcessor
 from gem5.isas import ISA
 from gem5.resources.resource import obtain_resource
-from gem5.simulate.exit_handler import (
-    ExitHandler,
-    ExitHypercall,
-    KernelBootedExitHandler,
-)
 from gem5.simulate.simulator import Simulator
 from gem5.utils.override import overrides
 
@@ -119,7 +114,6 @@ processor = SimpleSwitchableProcessor(
     switch_core_type=chosen_cpu_type, 
     num_cores=args.core_count,
     isa=ISA.ARM,
-    clk_freq="2GHz"
 )
 
 # The ArmBoard requires a `release` to be specified. This adds all the

@@ -26,7 +26,7 @@ from m5.objects import (
     VExpress_GEM5_V1,
 )
 
-from processors import ArmA9Processor
+from processors import ArmA9Processor, ArmMinorProcessor
 
 parser = argparse.ArgumentParser(
     prog="gem5 Design Space Explorer",
@@ -61,7 +61,9 @@ memory = DualChannelDDR4_2400(size="2GiB") #ChanneledMemory(LPDDR2_S4_1066_1x32,
 if args.cpu_type == "O3":
     processor = ArmA9Processor(num_cores=args.core_count)
 else:
-    processor = ArmA9Processor(num_cores=args.core_count)
+    processor = ArmMinorProcessor(num_cores=args.core_count)
+
+
 
 
 board = SimpleBoard(
