@@ -2,9 +2,10 @@
 gem5_path="/home/marcus/Research/ECSE-541-Project/gem5/build/ALL"
 
 benchmarks=("arm-npb-cg-size-s" "arm-npb-ft-size-s" "arm-npb-is-size-s" "arm-npb-lu-size-s" "arm-npb-bt-size-s")
+num_cores=(1)
+
 
 cpu_types=("O3" "InOrder")
-num_cores=(1)
 
 l1size=("16KiB" "32KiB" "64KiB")
 l2size=("128KiB" "256KiB" "512KiB" "1MiB")
@@ -26,7 +27,7 @@ do
     done
 done
 
-parallel $gem5_path/gem5.fast --outdir=benchmarks/{3}/{1}/{2}_Cores/Cache/{4}_L1_{5}_L2/ configs/test_processor.py --workload={1}  -c={2} --cpu_type={3} --l1size={4} --l2size{5} ::: ${benchmarks[@]} ::: ${num_cores[@]} ::: ${cpu_types[@]} ::: ${l1size[@]} ::: ${l2size[@]}
+parallel $gem5_path/gem5.fast --outdir=benchmarks/{3}/{1}/{2}_Cores/Cache/{4}_L1_{5}_L2/ configs/test_processor.py --workload={1}  -c={2} --cpu_type={3} --l1size={4} --l2size={5} ::: ${benchmarks[@]} ::: ${num_cores[@]} ::: ${cpu_types[@]} ::: ${l1size[@]} ::: ${l2size[@]}
 
 
 wait
