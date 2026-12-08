@@ -24,22 +24,7 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-"""
-This script boots an ARM Ubuntu disk image in FS (full system) mode. This
-simulation boots the disk image using 2 TIMING CPU cores. The simulation ends
-after the Ubuntu boot is completed successfully, and the simulation
-reaches a `gem5-bridge hypercall 3` command in `after_boot.sh`, which the
-simulation runs after booting.
 
-Usage
------
-
-```
-scons build/ALL/gem5.opt -j<NUM_CPUS>
-./build/ALL/gem5.opt configs/example/gem5_library/arm-ubuntu-run.py
-```
-
-"""
 import argparse
 
 from gem5.simulate.exit_event import ExitEvent
@@ -168,6 +153,7 @@ def handle_workbegin():
     print("Done booting Linux")
     print("Resetting stats at the start of ROI!")
     m5.stats.reset()
+    m5.checkpoint(f"m5out/checkpoint_{args.core_count}_cores")
     processor.switch()
     yield False
 
@@ -175,6 +161,7 @@ def handle_workbegin():
 def handle_workend():
     print("Dumping stats at the end of the ROI!")
     m5.stats.dump()
+    processor.switch()
     yield True
 
 def exit_event_handler():
@@ -195,6 +182,7 @@ simulator = Simulator(
         ExitEvent.WORKEND: handle_workend(),
         ExitEvent.EXIT: exit_event_handler(),
     },
+    
 )
 
 simulator.run()

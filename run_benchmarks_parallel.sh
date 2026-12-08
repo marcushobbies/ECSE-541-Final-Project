@@ -1,11 +1,11 @@
 #!/bin/bash
 gem5_path="/home/marcus/Research/ECSE-541-Project/gem5/build/ALL"
 
-benchmarks=("bt")
+benchmarks=("is")
 benchmark_size="s"
 
 cpu_types=("O3")
-num_cores=(1 2)
+num_cores=(3 4)
 
 for bm in ${benchmarks[@]}
 do
@@ -18,7 +18,7 @@ do
     done
 done
 
-parallel $gem5_path/gem5.opt --outdir=benchmarks/{3}_cores/{1}-${benchmark_size}--{2} configs/test_processor_npb.py --benchmark={1} --size=$benchmark_size -c={2} --cpu_type={3} ::: ${benchmarks[@]} ::: ${num_cores[@]} ::: ${cpu_types[@]}
+parallel $gem5_path/gem5.fast --outdir=benchmarks/{3}_cores/{1}-${benchmark_size}--{2} configs/test_processor_npb.py --benchmark={1} --size=$benchmark_size -c={2} --cpu_type={3} ::: ${benchmarks[@]} ::: ${num_cores[@]} ::: ${cpu_types[@]}
 
 wait
 echo "All benchmarks complete" #DO NOT EXIT THE BENCHMARKING SUITE UNTIL THIS LINE PRINTS

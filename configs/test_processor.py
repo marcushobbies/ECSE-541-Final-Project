@@ -1,3 +1,4 @@
+from gem5.components.memory.multi_channel import DualChannelDDR4_2400
 from gem5.isas import ISA
 from gem5.components.boards.simple_board import SimpleBoard
 from gem5.components.boards.arm_board import ArmBoard
@@ -46,14 +47,6 @@ parser.add_argument(
 
 args = parser.parse_args()
 
-if hasattr(args, 'core_count'):
-    print(f"Running A9 processor with core count of {args.core_count}")
-    processor = ArmA9Processor(num_cores=args.core_count)
-else:
-    print(f"core_count not specified, running A9 processor with 1 core")
-
-
-
 cache = PrivateL1SharedL2CacheHierarchy(
     l1d_size = "32KiB",
     l1i_size = "32KiB",
@@ -63,14 +56,12 @@ cache = PrivateL1SharedL2CacheHierarchy(
     l2_assoc = 8
 )
 
-memory = ChanneledMemory(LPDDR2_S4_1066_1x32, 2, 1024, "512MiB")
+memory = DualChannelDDR4_2400(size="2GiB") #ChanneledMemory(LPDDR2_S4_1066_1x32, 2, 1024, "512MiB")
 
 if args.cpu_type == "O3":
     processor = ArmA9Processor(num_cores=args.core_count)
 else:
     processor = ArmA9Processor(num_cores=args.core_count)
-
-
 
 
 board = SimpleBoard(
@@ -87,6 +78,17 @@ print("Setting workload...")
 
 board.set_se_binary_workload(obtain_resource(resource_id=args.workload))
 
+def handle_workbegin():
+    print("Resetting stats at the start of ROI!")
+    m5.stats.reset()
+    yield False
+
+def handle_workend():
+    print("Dumping stats at the end of the ROI!")
+    m5.stats.dump()
+    yield True
+
+
 def exit_event_handler():
     print('first exit event: Kernel booted') #This will run after a binary is complete
     yield True
@@ -97,7 +99,9 @@ print("Setup simulator...")
 simulator = Simulator(
     board=board,
     on_exit_event={
-        ExitEvent.EXIT: exit_event_handler(),
+        ExitEvent.WORKBEGIN: handle_workbegin(),
+        ExitEvent.WORKEND: handle_workend(),
+        ExitEvent.EXIT: handle_workend(),
     },
 )
 
