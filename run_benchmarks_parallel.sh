@@ -4,7 +4,7 @@ gem5_path="/home/marcus/Research/ECSE-541-Project/gem5/build/ALL"
 benchmarks=("bt")
 benchmark_size="s"
 
-cpu_types=("InOrder")
+cpu_types=("O3")
 num_cores=(1 2)
 
 for bm in ${benchmarks[@]}

@@ -42,6 +42,8 @@ scons build/ALL/gem5.opt -j<NUM_CPUS>
 """
 import argparse
 
+from gem5.simulate.exit_event import ExitEvent
+import m5
 from m5.objects import (
     ArmDefaultRelease,
     VExpress_GEM5_Foundation,
@@ -65,6 +67,10 @@ from gem5.simulate.exit_handler import (
 )
 from gem5.simulate.simulator import Simulator
 from gem5.utils.override import overrides
+
+from gem5.components.processors.simple_switchable_processor import (
+    SimpleSwitchableProcessor,
+)
 
 parser = argparse.ArgumentParser(
     description="An example configuration script to run the NPB benchmarks."
@@ -123,8 +129,12 @@ else:
     chosen_cpu_type=CPUTypes.MINOR
 
 
-processor = SimpleProcessor(
-    cpu_type=chosen_cpu_type, num_cores=args.core_count, isa=ISA.ARM, clk_freq="2GHz"
+processor = SimpleSwitchableProcessor(
+    starting_core_type=CPUTypes.ATOMIC,
+    switch_core_type=chosen_cpu_type, 
+    num_cores=args.core_count,
+    isa=ISA.ARM,
+    clk_freq="2GHz"
 )
 
 # The ArmBoard requires a `release` to be specified. This adds all the
@@ -153,50 +163,38 @@ workload = obtain_resource(
 )
 board.set_workload(workload)
 
-# Examples of how you can override the default exit handler behaviors.
-# Exit handlers don't have to be specified in the config script if you don't
-# want to modify/override their default behaviors.
 
-# You can inherit from either the class that handles a certain hypercall by
-# default, or inherit directly from ExitHandler and specify an ExitHypercall.
-# See src/python/gem5/simulate/exit_handler.py for more information on which
-# handlers map to which hypercalls, and what the default behaviors are.
+def handle_workbegin():
+    print("Done booting Linux")
+    print("Resetting stats at the start of ROI!")
+    m5.stats.reset()
+    processor.switch()
+    yield False
 
+# We expect that the ROI ends with `workend` or `simulate() limit reached`.
+def handle_workend():
+    print("Dumping stats at the end of the ROI!")
+    m5.stats.dump()
+    yield True
 
-class CustomKernelBootedExitHandler(KernelBootedExitHandler):
-    @overrides(KernelBootedExitHandler)
-    def _process(self, simulator: "Simulator") -> None:
-        print("First exit: kernel booted")
+def exit_event_handler():
+    print("First exit: Kernel booted")
+    yield False  # gem5 is now executing systemd startup
+    print("Second exit: Started `after_boot.sh` script")
+    # The after_boot.sh script is executed after the kernel and systemd have booted.
+    yield False  # gem5 is now executing the `after_boot.sh` script
+    print("Third exit: Finished `after_boot.sh` script")
+    # The after_boot.sh script will run a script if passed via m5 readfile. 
+    # This is the last exit event before the simulation exits.
+    yield True
 
-    @overrides(KernelBootedExitHandler)
-    def _exit_simulation(self) -> bool:
-        return False
-
-
-class CustomAfterBootExitHandler(
-    ExitHandler, hypercall=ExitHypercall.AFTER_BOOT
-):
-    @overrides(ExitHandler)
-    def _process(self, simulator: "Simulator") -> None:
-        print("Second exit: Started `after_boot.sh` script")
-
-    @overrides(ExitHandler)
-    def _exit_simulation(self) -> bool:
-        return False
-
-
-class AfterBootScriptExitHandler(
-    ExitHandler, hypercall=ExitHypercall.AFTER_BOOT_SCRIPT
-):
-    @overrides(ExitHandler)
-    def _process(self, simulator: "Simulator") -> None:
-        print(f"Third exit: {self.get_handler_description()}")
-
-    @overrides(ExitHandler)
-    def _exit_simulation(self) -> bool:
-        return True
-
-
-simulator = Simulator(board=board)
+simulator = Simulator(
+    board=board,
+    on_exit_event={
+        ExitEvent.WORKBEGIN: handle_workbegin(),
+        ExitEvent.WORKEND: handle_workend(),
+        ExitEvent.EXIT: exit_event_handler(),
+    },
+)
 
 simulator.run()
