@@ -26,6 +26,7 @@
 
 
 import argparse
+from pathlib import Path
 
 from gem5.simulate.exit_event import ExitEvent
 import m5
@@ -114,6 +115,7 @@ processor = SimpleSwitchableProcessor(
     switch_core_type=chosen_cpu_type, 
     num_cores=args.core_count,
     isa=ISA.ARM,
+    clk_freq="2GHz"
 )
 
 # The ArmBoard requires a `release` to be specified. This adds all the
@@ -147,7 +149,7 @@ def handle_workbegin():
     print("Done booting Linux")
     print("Resetting stats at the start of ROI!")
     m5.stats.reset()
-    m5.checkpoint(f"m5out/checkpoint_{args.core_count}_cores")
+    simulator.checkpoint(Path(f"m5out/checkpoint_{args.core_count}_cores_{args.benchmark}-{args.size}"))
     processor.switch()
     yield False
 
